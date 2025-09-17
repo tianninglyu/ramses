@@ -5,6 +5,7 @@
 subroutine synchro_hydro_fine(ilevel,dteff,which_force)
   use amr_commons
   use hydro_commons
+  use poisson_parameters, only: gravitykick
 #if USE_TURB==1
   use turb_commons
 #endif
