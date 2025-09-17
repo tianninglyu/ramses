@@ -239,6 +239,7 @@ subroutine add_gravity_source_terms(ilevel)
   real(dp)::req=0_dp
 
   if(numbtot(1,ilevel)==0)return
+  if(.not.gravitykick)return
   if(verbose)write(*,111)ilevel
 
   ! Add gravity source term at time t with half time step
@@ -840,7 +841,7 @@ subroutine gather_stencil_unigrid(nbors_father_cells,uloc,gloc,req_loc,peq_loc,o
         end if
 
         ! Gather gravitational acceleration
-        if(poisson)then
+        if(poisson.and.gravitykick)then
            do idim=1,ndim
               do i=1,ncache
                  gloc(i,i3,j3,k3,idim)=f(ind_cell(i),idim)
@@ -975,7 +976,7 @@ subroutine gather_stencil_amr(nbors_father_cells,uloc,gloc,req_loc,peq_loc,ok,nc
         end if
 
         ! Gather gravitational acceleration
-        if(poisson)then
+        if(poisson.and.gravitykick)then
            do idim=1,ndim
               do i=1,nexist
                  gloc(ind_exist(i),i3,j3,k3,idim)=f(ind_cell(i),idim)

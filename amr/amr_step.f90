@@ -235,7 +235,7 @@ recursive subroutine amr_step(ilevel,icount)
                                call timer('poisson','start')
 
      ! Remove gravity source term with half time step and old force
-     if(hydro)then
+     if(hydro.and.gravitykick)then
         call synchro_hydro_fine(ilevel,-0.5*dtnew(ilevel),1)
      endif
 
@@ -256,7 +256,7 @@ recursive subroutine amr_step(ilevel,icount)
      call force_fine(ilevel,icount)
 
      ! Synchronize remaining particles for gravity
-     if(pic)then
+     if(pic.and.gravitykick)then
                                call timer('particles','start')
         if(static_dm.or.static_stars)then
            call synchro_fine_static(ilevel)
@@ -269,7 +269,7 @@ recursive subroutine amr_step(ilevel,icount)
                                call timer('poisson','start')
 
         ! Add gravity source term with half time step and new force
-        call synchro_hydro_fine(ilevel,+0.5*dtnew(ilevel),1)
+        if(gravitykick)call synchro_hydro_fine(ilevel,+0.5*dtnew(ilevel),1)
 
         ! Update boundaries
         do ivar=1,nvar_all
@@ -397,7 +397,7 @@ recursive subroutine amr_step(ilevel,icount)
 
      ! Add gravity source terms to unew
      if(poisson)then
-        call add_gravity_source_terms(ilevel)
+        if(gravitykick)call add_gravity_source_terms(ilevel)
      end if
 
      ! Add non conservative pdV terms to unew
@@ -413,7 +413,7 @@ recursive subroutine amr_step(ilevel,icount)
      ! Add gravity source term with half time step and old force
      ! in order to complete the time step
                                call timer('poisson','start')
-     if(poisson)call synchro_hydro_fine(ilevel,+0.5*dtnew(ilevel),1)
+     if(poisson.and.gravitykick)call synchro_hydro_fine(ilevel,+0.5*dtnew(ilevel),1)
 
 #if USE_TURB==1
      ! Compute turbulent forcing

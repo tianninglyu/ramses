@@ -7,6 +7,9 @@ module poisson_parameters
   ! Type of force computation
   integer ::gravity_type=0
 
+  ! Whether to apply gravity kick to particles
+  logical :: gravitykick=.true.
+  
   ! Gravity parameters
   real(dp),dimension(1:10)::gravity_params=0
 

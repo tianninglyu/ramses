@@ -476,7 +476,7 @@ subroutine move1(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
         end do
      end do
   endif
-  if(poisson)then
+  if(poisson.and.gravitykick)then
      do ind=1,twotondim
         do idim=1,ndim
            do j=1,np

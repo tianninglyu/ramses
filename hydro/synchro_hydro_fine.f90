@@ -24,6 +24,7 @@ subroutine synchro_hydro_fine(ilevel,dteff,which_force)
   if(.not. poisson)return
   if(numbtot(1,ilevel)==0)return
 #endif
+  if(which_force==1 .and. .not.gravitykick)return
   if(verbose)write(*,111)ilevel
 
   ! Loop over active grids by vector sweeps
@@ -76,6 +77,8 @@ subroutine synchydrofine1(ind_cell,ncell,dteff,which_force)
   integer::nndim=ndim
 #endif
   real(dp),dimension(1:nvector),save::pp
+
+  if(which_force==1 .and. .not.gravitykick)return
 
   ! Compute internal + magnetic + radiative energy
   do i=1,ncell

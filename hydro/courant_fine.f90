@@ -73,7 +73,7 @@ subroutine courant_fine(ilevel)
 
         ! Gather gravitational acceleration
         gg=0.0d0
-        if(poisson)then
+        if(poisson.and.gravitykick)then
            do idim=1,ndim
               do i=1,nleaf
                  gg(i,idim)=f(ind_leaf(i),idim)
